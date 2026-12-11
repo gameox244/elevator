@@ -590,11 +590,6 @@ h1,h2,h3{margin:0}
         <span>손님 도감<span class="bb-sub">함정 손님의 단서를 수집하세요</span></span>
         <span class="bb-arrow">›</span>
       </button>
-      <button class="big-btn ghostb" id="btnDownload">
-        <span class="bb-ic">⬇️</span>
-        <span>index.html 파일 받기<span class="bb-sub">캐릭터까지 다 들어간 단일 파일</span></span>
-        <span class="bb-arrow">›</span>
-      </button>
     </div>
 
     <div class="rules-card">
@@ -1626,27 +1621,6 @@ if(landMQ.addEventListener) landMQ.addEventListener("change",syncLandscape);
 syncLandscape();
 
 
-/* ================= 단일 파일 다운로드 ================= */
-$("btnDownload").addEventListener("click",function(){
-  var clone=document.documentElement.cloneNode(true);
-  ["heroScene","dexGrid","themeRow","ridersRow","guestSvg","nextSvg","queueDots","speech","peekBadge","toast","ccBox"].forEach(function(id){
-    var el=clone.querySelector("#"+id); if(el){ el.innerHTML=""; el.removeAttribute("class"); el.removeAttribute("style"); }
-  });
-  var re=clone.querySelector("#resultEmoji"); if(re) re.innerHTML="💥";
-  clone.querySelectorAll(".floater").forEach(function(el){ el.remove(); });
-  clone.querySelectorAll(".screen").forEach(function(el){ el.classList.toggle("on",el.id==="screen-title"); });
-  clone.querySelectorAll(".modal").forEach(function(el){ el.classList.remove("on"); });
-  var cc=clone.querySelector("#centerCard"); if(cc) cc.removeAttribute("class");
-  var body=clone.querySelector("body"); if(body) body.removeAttribute("data-theme");
-  var src="<!doctype html>\n"+clone.outerHTML;
-  var blob=new Blob([src],{type:"text/html;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="index.html";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
-  toast("⬇️ index.html을 받았어요. Git에 이 파일 하나만 올리면 캐릭터까지 떠요!","",3200);
-});
 
 /* ================= 초기화 ================= */
 $("heroScene").innerHTML=
